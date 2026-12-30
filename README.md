@@ -7,7 +7,7 @@ A MERN application for organizing academic PDFs and asking questions grounded in
 - [x] Day 1 scaffold: Vite + React + TypeScript client
 - [x] Day 1 scaffold: Express API with health endpoint
 - [x] Client-to-server health check
-- [ ] Authentication
+- [x] User authentication API
 - [ ] PDF upload and text extraction
 - [ ] Page-aware chunking and Gemini embeddings
 - [ ] MongoDB Atlas Vector Search
@@ -17,7 +17,8 @@ A MERN application for organizing academic PDFs and asking questions grounded in
 
 - React, TypeScript, Vite
 - Node.js, Express
-- MongoDB Atlas + Mongoose (planned)
+- MongoDB Atlas + Mongoose
+- bcrypt password hashing and JWT authentication
 - Google Gemini API via `@google/genai` (planned)
 
 ## Requirements
@@ -35,6 +36,14 @@ A MERN application for organizing academic PDFs and asking questions grounded in
 
 Frontend: http://localhost:5173  
 API health: http://localhost:5000/api/health
+
+## Authentication API
+
+- `POST /api/auth/register` — submit an email and password (minimum 12 characters); the generic acknowledgment does not reveal whether the email already has an account.
+- `POST /api/auth/login` — authenticate and receive a short-lived bearer token.
+- `GET /api/auth/me` — return the authenticated user's public profile; requires `Authorization: Bearer <token>`.
+
+Set `JWT_SECRET` to a random value of at least 32 bytes and optionally set `JWT_EXPIRES_IN` (defaults to `1h`). Never use a production database URI for tests; set `MONGODB_TEST_URI` to a dedicated isolated database before running `npm test --prefix server`.
 
 ## Security
 
