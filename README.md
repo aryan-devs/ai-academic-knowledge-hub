@@ -8,7 +8,7 @@ A MERN application for organizing academic PDFs and asking questions grounded in
 - [x] Day 1 scaffold: Express API with health endpoint
 - [x] Client-to-server health check
 - [x] User authentication API
-- [ ] PDF upload and text extraction
+- [x] Authenticated PDF upload and page-aware text extraction
 - [ ] Page-aware chunking and Gemini embeddings
 - [ ] MongoDB Atlas Vector Search
 - [ ] Grounded Q&A with source references
@@ -44,6 +44,16 @@ API health: http://localhost:5000/api/health
 - `GET /api/auth/me` — return the authenticated user's public profile; requires `Authorization: Bearer <token>`.
 
 Set `JWT_SECRET` to a random value of at least 32 bytes and optionally set `JWT_EXPIRES_IN` (defaults to `1h`). Never use a production database URI for tests; set `MONGODB_TEST_URI` to a dedicated isolated database before running `npm test --prefix server`.
+
+## Documents API
+
+Authenticated users can upload PDFs up to 10 MB using `POST /api/documents/upload` as `multipart/form-data` with a `file` field and optional `title` and `subject` fields. Uploads are validated as PDFs, stored in `server/uploads`, and processed for page-numbered text extraction. Processing is limited to 300 pages, 2 MiB of extracted text, 15 seconds per PDF, and two concurrent extractions.
+
+- `GET /api/documents` — list the authenticated user's documents.
+- `GET /api/documents/:id` — retrieve an owned document and its extracted text.
+- `DELETE /api/documents/:id` — delete an owned document and its uploaded file.
+
+All document endpoints require `Authorization: Bearer <token>`. Document responses omit local storage filenames and filesystem paths.
 
 ## Security
 

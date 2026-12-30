@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
-    "test": "node --test src/routes/auth.test.js"
+    "test": "node --test src/routes/auth.test.js src/routes/documents.test.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
@@ -16,7 +16,9 @@
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.3",
     "knowledge-hub": "file:..",
-    "mongoose": "^9.14.1"
+    "mongoose": "^9.14.1",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5"
   },
   "devDependencies": {
     "nodemon": "^3.1.9"
